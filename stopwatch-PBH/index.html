@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Timer and Countdown</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="timer-card" aria-labelledby="app-title">
+        <header class="app-header">
+          <div class="header-copy">
+            <p class="eyebrow">Time tools</p>
+            <h1 id="app-title">Timer and Countdown</h1>
+            <p class="subtitle">
+              A modern, precise stopwatch and countdown experience.
+            </p>
+          </div>
+        </header>
+
+        <nav class="mode-switcher" aria-label="Timer mode selector">
+          <button
+            type="button"
+            class="mode-tab is-active"
+            data-mode-tab="stopwatch"
+            aria-pressed="true"
+          >
+            Stopwatch
+          </button>
+          <button
+            type="button"
+            class="mode-tab"
+            data-mode-tab="countdown"
+            aria-pressed="false"
+          >
+            Countdown
+          </button>
+        </nav>
+
+        <section
+          class="panel panel--active"
+          id="stopwatch-panel"
+          data-panel="stopwatch"
+          aria-labelledby="stopwatch-title"
+        >
+          <div class="display-card">
+            <p class="display-label" id="stopwatch-title">Stopwatch</p>
+            <output
+              id="stopwatch-display"
+              class="time-display"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              00:00:00.00
+            </output>
+            <p class="status-text" id="stopwatch-status">Ready to start</p>
+          </div>
+
+          <div class="controls" aria-label="Stopwatch controls">
+            <button type="button" class="btn btn--primary" id="stopwatch-start">
+              Start
+            </button>
+            <button type="button" class="btn" id="stopwatch-pause" disabled>
+              Pause
+            </button>
+            <button type="button" class="btn" id="stopwatch-resume" disabled>
+              Resume
+            </button>
+            <button type="button" class="btn" id="stopwatch-lap" disabled>
+              Lap
+            </button>
+            <button type="button" class="btn btn--ghost" id="stopwatch-reset">
+              Reset
+            </button>
+          </div>
+
+          <section class="laps-card" aria-labelledby="laps-title">
+            <div class="section-head">
+              <h2 id="laps-title">Laps</h2>
+              <span class="section-meta" id="laps-meta">No laps yet</span>
+            </div>
+            <ol class="lap-list" id="lap-list" aria-live="polite"></ol>
+          </section>
+        </section>
+
+        <section
+          class="panel"
+          id="countdown-panel"
+          data-panel="countdown"
+          aria-labelledby="countdown-title"
+          hidden
+        >
+          <div class="display-card">
+            <p class="display-label" id="countdown-title">Countdown</p>
+            <output
+              id="countdown-display"
+              class="time-display"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              00:00:00
+            </output>
+            <p class="status-text" id="countdown-status">
+              Set a time and start
+            </p>
+          </div>
+
+          <form class="countdown-form" id="countdown-form" novalidate>
+            <div class="input-grid">
+              <div class="field">
+                <label for="countdown-hours">Hours</label>
+                <input
+                  id="countdown-hours"
+                  name="hours"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  max="99"
+                  step="1"
+                  placeholder="00"
+                  aria-describedby="countdown-help"
+                />
+              </div>
+
+              <div class="field">
+                <label for="countdown-minutes">Minutes</label>
+                <input
+                  id="countdown-minutes"
+                  name="minutes"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  max="59"
+                  step="1"
+                  placeholder="00"
+                />
+              </div>
+
+              <div class="field">
+                <label for="countdown-seconds">Seconds</label>
+                <input
+                  id="countdown-seconds"
+                  name="seconds"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  max="59"
+                  step="1"
+                  placeholder="00"
+                />
+              </div>
+            </div>
+
+            <p class="helper-text" id="countdown-help">
+              Enter a duration greater than zero. Values are sanitized
+              automatically.
+            </p>
+
+            <div class="controls" aria-label="Countdown controls">
+              <button
+                type="submit"
+                class="btn btn--primary"
+                id="countdown-start"
+              >
+                Start
+              </button>
+              <button type="button" class="btn" id="countdown-pause" disabled>
+                Pause
+              </button>
+              <button type="button" class="btn" id="countdown-resume" disabled>
+                Resume
+              </button>
+              <button type="button" class="btn btn--ghost" id="countdown-reset">
+                Reset
+              </button>
+            </div>
+          </form>
+
+          <section class="feedback-card" aria-labelledby="feedback-title">
+            <div class="section-head">
+              <h2 id="feedback-title">Status</h2>
+            </div>
+            <div
+              id="countdown-feedback"
+              class="feedback-message"
+              role="status"
+              aria-live="assertive"
+            >
+              Waiting for a countdown.
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
